@@ -152,9 +152,9 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:26px 0;text-alig
       </div>
       <div id="signupFields">
         <label>Display Name</label>
-        <input id="suName" placeholder="jaise: Usman Hacks" maxlength="40">
+        <input id="suName" placeholder="jaise: Apna Naam" maxlength="40">
         <label>Username (aapki page ka link banega)</label>
-        <input id="suSlug" placeholder="jaise: usman-hacks" maxlength="20" oninput="this.value=slugify(this.value)">
+        <input id="suSlug" placeholder="jaise: apna-username" maxlength="20" oninput="this.value=slugify(this.value)">
         <p class="note">Link banega: <b id="slugPreview">iii-famed.vercel.app/t/apka-username</b></p>
         <label>Email</label>
         <input id="suEmail" type="email" placeholder="apna@email.com">
@@ -556,7 +556,7 @@ function copyMyLink() {
 }
 
 // ---------- public profile ----------
-const DEMO_PROFILE = { name: 'Usman Hacks', slug: 'demo', bio: 'YouTuber • Gamer • Daily uploads', photo: '', accent: 'gold', font: 'display', bg: 'dark', tier: 'gold', links: [{ title: 'My WhatsApp', url: 'https://wa.me/923001234567' }, { title: 'My TikTok', url: 'https://tiktok.com/@usman' }, { title: 'My YouTube', url: 'https://youtube.com/@usman' }] };
+const DEMO_PROFILE = { name: 'Demo User', slug: 'demo', bio: 'YouTuber • Gamer • Daily uploads', photo: '', accent: 'gold', font: 'display', bg: 'dark', tier: 'gold', links: [{ title: 'My WhatsApp', url: 'https://wa.me/923001234567' }, { title: 'My TikTok', url: 'https://tiktok.com/@demo' }, { title: 'My YouTube', url: 'https://youtube.com/@demo' }] };
 async function renderProfilePage(slug) {
   slug = slugify(slug);
   let p = null;
