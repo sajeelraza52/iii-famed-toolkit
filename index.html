@@ -582,7 +582,7 @@ async function renderProfilePage(slug) {
     ? '<img class="avatar" src="' + esc(p.photo) + '" alt="' + esc(p.name) + '">'
     : '<div class="avatar-fallback">' + esc(initial) + '</div>';
   const url = myPageURL(p.slug);
-  box.innerHTML = '<div class="profile" style="background:' + bg + ';border-radius:20px;padding:40px 16px 26px;font-family:' + font + '">' +
+  box.innerHTML = '<div class="profile" style="background:' + bg + ';border-radius:20px;padding:40px 16px 26px;font-family:' + font + ';--ink:#f2efe8;--muted:#b0aca0;--card:#16161b;--line:#2a2a30">' +
     photoHtml +
     '<div>' + tierPill(p.tier) + '</div>' +
     '<h1>' + esc(p.name) + '</h1>' +
