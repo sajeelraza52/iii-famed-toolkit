@@ -365,7 +365,9 @@ function renderTiers() {
 function refreshHeader() {
   const h = $('hdrAuth');
   if (me) {
+    const isMaster = (me.email || '').toLowerCase() === MASTER_EMAIL.toLowerCase() && MASTER_EMAIL.indexOf('PASTE') !== 0;
     h.innerHTML = '<a class="btn ghost small" href="#/dashboard">My Page</a>' +
+      (isMaster ? '<a class="btn ghost small" href="#/admin">Admin</a>' : '') +
       '<button class="btn small" onclick="logout()">Logout</button>';
   } else {
     h.innerHTML = '<a class="btn ghost small" href="#/login">Login</a><a class="btn small" href="#/signup">Create Page</a>';
