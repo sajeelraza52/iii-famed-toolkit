@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>iii-famed — VIP Toolkit Maker</title>
 <meta name="description" content="iii-famed — apni VIP toolkit page banao. Signup karo, apni photo, rang aur links lagao, QR code share karo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23991b1b'/%3E%3Cpath d='M36 8 L16 36 h11 L26 56 L46 28 h-11 Z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#991b1b">
+<meta property="og:title" content="iii-famed — VIP Toolkit Maker">
+<meta property="og:description" content="Apni VIP toolkit page banao — photo, rang, links aur QR code. Signup free hai, page foran live.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iii-famed-toolkit.vercel.app/">
+<meta property="og:site_name" content="iii-famed">
 <style>
 :root{--bg:#f2eeef;--card:#ffffff;--card2:#f9fafb;--line:#e5e7eb;--gold:#991b1b;--gold2:#c12727;--ink:#1f2937;--muted:#6b7280;--green:#16a34a;--red:#dc2626;--accent:#991b1b}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -129,6 +136,13 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:26px 0;text-alig
       <div class="fcard"><div class="ic">👑</div><h4>Crown Tiers</h4><p>Bronze se Diamond tak — jitna upar, utni zyada facilities.</p></div>
       <div class="fcard"><div class="ic">⚡</div><h4>Foran Live</h4><p>Signup karte hi aapki page live — koi wait nahi.</p></div>
     </div>
+    <h2 class="sec-h" style="text-align:center">Kaise Kaam Karta Hai?</h2>
+    <p class="sec-p" style="text-align:center">Sirf 3 steps — 1 minute mein aapki page live.</p>
+    <div class="feat">
+      <div class="fcard" style="text-align:center"><div class="ic">📝</div><h4>1. Signup Karo</h4><p>Naam, username, email aur password — bas, aur kuch nahi.</p></div>
+      <div class="fcard" style="text-align:center"><div class="ic">🎨</div><h4>2. Page Sajao</h4><p>Photo, rang, font, background aur apne links add karo.</p></div>
+      <div class="fcard" style="text-align:center"><div class="ic">📤</div><h4>3. Share Karo</h4><p>Apni page ka link aur QR code duniya se share karo.</p></div>
+    </div>
     <h2 class="sec-h" style="text-align:center">Crown Tiers</h2>
     <p class="sec-p" style="text-align:center">Har tier ke saath zyada links aur zyada style.</p>
     <div class="tiers" id="tierCards"></div>
@@ -155,7 +169,7 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:26px 0;text-alig
         <input id="suName" placeholder="jaise: Apna Naam" maxlength="40">
         <label>Username (aapki page ka link banega)</label>
         <input id="suSlug" placeholder="jaise: apna-username" maxlength="20" oninput="this.value=slugify(this.value)">
-        <p class="note">Link banega: <b id="slugPreview">iii-famed.vercel.app/t/apka-username</b></p>
+        <p class="note">Link banega: <b id="slugPreview">iii-famed-toolkit.vercel.app/t/apka-username</b></p>
         <label>Email</label>
         <input id="suEmail" type="email" placeholder="apna@email.com">
         <label>Password (kam se kam 6 harf)</label>
@@ -248,8 +262,10 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:26px 0;text-alig
   </section>
 </div>
 
-<footer class="pub">
-  <b style="color:var(--gold2)">iii-famed</b> — Apni VIP Toolkit Page banao. Signup free hai.
+<footer>
+  <b style="color:var(--gold2)">iii-famed</b> — Apni VIP Toolkit Page banao. Signup free hai.<br>
+  <span style="font-size:12.5px"><a href="#/signup">Create Page</a> &nbsp;•&nbsp; <a href="#/t/demo">Sample Page</a> &nbsp;•&nbsp; <a href="#/login">Login</a></span><br>
+  <span style="font-size:12px">© 2026 iii-famed — VIP Toolkit Maker</span>
 </footer>
 
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
@@ -270,7 +286,7 @@ const FIREBASE_CONFIG = {
   appId: "PASTE_APP_ID"
 };
 // Site owner (admin) ka email — yehi login Admin kholega. Client ka email likho.
-const MASTER_EMAIL = "PASTE_CLIENT_EMAIL_HERE";
+let MASTER_EMAIL = "PASTE_CLIENT_EMAIL_HERE";
 
 const TIERS = {
   bronze:  { label: 'Bronze',  limit: 5,   bg: false },
@@ -284,12 +300,28 @@ const BGS = { dark:'#0b0b0e', midnight:'#0a1128', plum:'#1a0b2e', forest:'#0b1f1
 const CROWN_SVG = '<svg class="crown" viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l4 4 5-6 5 6 4-4v9H3V8zm2 11h14v2H5v-2z"/></svg>';
 
 let fbReady = false, fbAuth = null, fbDb = null;
-try {
-  if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.apiKey.indexOf('PASTE') !== 0) {
-    firebase.initializeApp(FIREBASE_CONFIG);
-    fbAuth = firebase.auth(); fbDb = firebase.database(); fbReady = true;
-  }
-} catch (e) { fbReady = false; }
+// Firebase config: pehle repo ki firebase-config.json (upload ki hui) se lo,
+// nahi mili to upar wali FIREBASE_CONFIG use hogi. Config file nahi hai to
+// site demo mode (localStorage) mein chalegi — real users ke liye config
+// file upload karna zaroori hai. (SETUP.txt dekho.)
+async function initFirebase() {
+  try {
+    const cfgFetch = fetch('firebase-config.json', { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : null).catch(() => null);
+    const timeout = new Promise(res => setTimeout(() => res(null), 3000));
+    const cfg = await Promise.race([cfgFetch, timeout]);
+    if (cfg && cfg.apiKey && String(cfg.apiKey).indexOf('PASTE') !== 0) {
+      Object.assign(FIREBASE_CONFIG, cfg);
+      if (cfg.masterEmail && String(cfg.masterEmail).indexOf('PASTE') !== 0) MASTER_EMAIL = cfg.masterEmail;
+    }
+  } catch (e) { /* config file nahi hai — demo mode */ }
+  try {
+    if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.apiKey.indexOf('PASTE') !== 0) {
+      firebase.initializeApp(FIREBASE_CONFIG);
+      fbAuth = firebase.auth(); fbDb = firebase.database(); fbReady = true;
+    }
+  } catch (e) { fbReady = false; }
+}
 
 // ---------- helpers ----------
 function $(id) { return document.getElementById(id); }
@@ -641,7 +673,7 @@ async function delUser(uid, slug) {
 
 // ---------- init ----------
 $('suSlug').addEventListener('input', () => {
-  $('slugPreview').textContent = 'iii-famed.vercel.app/t/' + (slugify($('suSlug').value) || 'apka-username');
+  $('slugPreview').textContent = 'iii-famed-toolkit.vercel.app/t/' + (slugify($('suSlug').value) || 'apka-username');
 });
 async function initSession() {
   if (fbReady) {
@@ -661,10 +693,7 @@ async function initSession() {
     }
   }
 }
-renderTiers();
-refreshHeader();
-initSession();
-route();
+initFirebase().then(() => { renderTiers(); refreshHeader(); initSession(); route(); });
 </script>
 </body>
 </html>

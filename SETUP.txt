@@ -1,68 +1,100 @@
-iii-famed — VIP Toolkit Maker (ToolkitGen jaisi site)
-=====================================================
-Client: naam/email abhi nahi mila | Site: https://toolkit.page.gd (reference)
-Brand: iii-famed | Price: multi-user system Rs 5,000 minimum, half advance pehle
-Deploy naam: iii-famed -> https://iii-famed.vercel.app
+iii-famed — VIP Toolkit Maker (ToolkitGen jaisi site) — v1.3 COMPLETE
+=====================================================================
+Client: naam/email abhi nahi mila | Reference: https://toolkit.page.gd
+Brand: iii-famed | Repo: sajeelraza52/iii-famed-toolkit
+Live: https://iii-famed-toolkit.vercel.app
+Price: multi-user system Rs 5,000 minimum, half advance (Rs 2,500) pehle
 
-KYA BANAYA HAI (v1)
--------------------
+KYA BANAYA HAI (v1.3 — COMPLETE)
+----------------------------------
 Single index.html + vercel.json. Har banda signup karta hai aur uski apni
-branded page ban jati hai: /t/usman-hacks jaisi.
-- Landing: hero, features, Crown Tiers (Bronze/Silver/Gold/Diamond)
-- Signup/Login: Firebase Auth (email + password)
+branded page ban jati hai: /t/username jaisi.
+- Landing: hero, features, Kaise Kaam Karta Hai (3 steps), Crown Tiers
+- Signup/Login: Firebase Auth (email + password) — card reference jaisi
+  (laal gradient header + crown), TIPS ticker, laal header
 - Dashboard: profile edit (name, bio, photo URL ya upload <150KB, accent
   colour, font, background), links add/delete, apni page ka link + QR code
 - Public page: /t/<username> — user ke rang/font/background mein, photo,
   links, QR code, "Apni page banao" link
 - Crown tiers: Bronze 5 links, Silver 15, Gold 50 + custom background,
   Diamond unlimited + sab kuch. (Tier sirf Admin badal sakta hai.)
-- Admin (#/admin): users list, tier change, user delete
-- Demo profile: /t/demo (ya #/t/demo) — sample page
+- Admin (#/admin — button nahi hai, sirf link se khulta hai): users list,
+  tier change, user delete. Sirf MASTER_EMAIL wala khol sakta hai.
+- Demo profile: /t/demo (ya #/t/demo) — sample page (Demo User)
+- Professional: favicon (laal bolt), OG tags (WhatsApp share preview),
+  footer with links, How-it-works section
+- Firebase config: repo ki firebase-config.json file se load hoti hai
+  (code edit karne ki zaroorat NAHI — sirf file upload karo)
 
-FIREBASE SETUP (Sajeel ke steps — SMM panel wale jaisi)
---------------------------------------------------------
-1. Firebase Console kholo: https://console.firebase.google.com
-2. Add project -> naam: iii-famed -> Google Analytics OFF -> Create
-3. Build -> Authentication -> Get started -> Sign-in method ->
-   Email/Password -> Enable -> Save
-4. Build -> Realtime Database -> Create database -> Start in locked mode
-   -> Region: asia-southeast1 (ya us-east1) -> Enable
-5. Realtime Database -> Rules tab -> ye paste karo -> Publish:
-   {
-     "rules": {
-       "users": {
-         "$uid": {
-           ".read": true,
-           ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'CLIENT_EMAIL_YAHAN_LIKHO')"
-         }
-       },
-       "usernames": {
-         ".read": true,
-         "$slug": {
-           ".write": "auth != null && (!data.exists() || auth.uid === data.val() || auth.token.email === 'CLIENT_EMAIL_YAHAN_LIKHO')"
-         }
-       }
-     }
-   }
-   (CLIENT_EMAIL_YAHAN_LIKHO ki jagah client ka email likho — wahi Admin hoga.)
-6. Project Settings (gear icon) -> Your apps -> Web app </> -> naam:
-   iii-famed -> Register -> jo config mile (apiKey, authDomain,
-   databaseURL, projectId, storageBucket, messagingSenderId, appId)
-   wo index.html ke upar FIREBASE_CONFIG mein paste karo.
-7. index.html mein MASTER_EMAIL ki jagah bhi client ka email likho.
-8. Deploy: GitHub repo "iii-famed" banao -> files push karo -> Vercel
-   mein Import -> Deploy. (Ya hosting tool se "iii-famed" naam se deploy.)
+FIREBASE SETUP (Sajeel ke steps — ek ek karke, direct links ke saath)
+----------------------------------------------------------------------
+STEP 1 — Project banao
+  https://console.firebase.google.com
+  Add project -> naam: iii-famed -> Google Analytics OFF -> Create
+
+STEP 2 — Authentication on karo
+  Firebase Console -> Build -> Authentication -> Get started ->
+  Sign-in method -> Email/Password -> Enable -> Save
+  (Direct: https://console.firebase.google.com/project/iii-famed/authentication/providers)
+
+STEP 3 — Realtime Database banao + Rules publish karo
+  Build -> Realtime Database -> Create database -> Start in locked mode
+  -> Region: asia-southeast1 -> Enable
+  (Direct: https://console.firebase.google.com/project/iii-famed/database)
+  Phir Rules tab -> neeche wale rules paste karo -> Publish.
+  (CLIENT_EMAIL_YAHAN_LIKHO ki jagah CLIENT ka email likho — wahi Admin hoga.)
+  {
+    "rules": {
+      "users": {
+        "$uid": {
+          ".read": true,
+          ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'CLIENT_EMAIL_YAHAN_LIKHO')"
+        }
+      },
+      "usernames": {
+        ".read": true,
+        "$slug": {
+          ".write": "auth != null && (!data.exists() || auth.uid === data.val() || auth.token.email === 'CLIENT_EMAIL_YAHAN_LIKHO')"
+        }
+      }
+    }
+  }
+
+STEP 4 — Web app register karo, config lo
+  Project Settings (gear icon, upar left) -> Your apps -> Web app </> ->
+  naam: iii-famed -> Register. Jo config mile (apiKey, authDomain,
+  databaseURL, projectId, storageBucket, messagingSenderId, appId)
+  usko note karo — ye STEP 5 mein chahiye.
+
+STEP 5 — firebase-config.json banao aur repo mein upload karo (NO CODE EDIT)
+  1. Is repo ki firebase-config.example.json file ko copy karo.
+  2. Usme PASTE_ wali jagah par STEP 4 wali config values likho,
+     aur masterEmail ki jagah CLIENT ka email likho.
+  3. File ka naam rakho: firebase-config.json
+  4. GitHub repo mein upload karo:
+     https://github.com/sajeelraza52/iii-famed-toolkit
+     Add file -> Upload files -> firebase-config.json select karo -> Commit.
+     (Vercel khud deploy kar dega — 1 minute mein live.)
+  5. Site kholo aur ek test signup karo — agar signup ke baad dashboard
+     khul jaye aur page save ho, to Firebase LIVE hai. ✅
+
+STEP 6 — Client se half advance lo, phir link do
+  Client ko ye link do: https://iii-famed-toolkit.vercel.app
+  Price: Rs 5,000 — half advance Rs 2,500 pehle (JazzCash).
+  Advance liye baghair link mat do.
 
 DEMO MODE (bina Firebase ke)
 -----------------------------
-Jab tak FIREBASE_CONFIG mein PLACEHOLDER hai, site localStorage demo mode
+Jab tak firebase-config.json upload nahi hoti, site localStorage demo mode
 mein chalegi — signup/login/pages sab kaam karenge, lekin data sirf usi
-browser mein rahega. Real users ke liye Firebase setup zaroori hai.
+browser mein rahega. Real users ke liye STEP 1-5 zaroori hain.
 
 NOTE
 ----
 - /t/<username> ke liye vercel.json rewrite zaroori hai (file saath hai).
   Agar rewrite na chale to ?u=<username> ya #/t/<username> bhi kaam karta hai.
 - QR code api.qrserver.com se banta hai (free, koi key nahi chahiye).
-- Price: client se Rs 5,000 (multi-user) + half advance pehle lena tha —
-  advance liye baghair deploy mat karna.
+- firebase-config.json mein jo apiKey hai wo BROWSER key hai (public code
+  mein hoti hai) — usko GitHub secret-scanning flag kar sakta hai; usko
+  DELETE mat karna, sirf Google Cloud mein uski HTTP referrer restriction
+  lagana: https://iii-famed-toolkit.vercel.app/* (API list ko haath mat lagana).
